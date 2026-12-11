@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상속바로 홈페이지 리브랜딩 시안 v2 (지원자 제안용)</title>
+<meta name="description" content="상속포기·한정승인을 대표 변호사 2인이 직접 상담하고, 수수료와 법원 실비를 합친 총액을 미리 안내하는 상속바로. 전국·해외 비대면 진행.">
+<!-- GEO: AI 검색이 읽기 쉬운 구조화 데이터 (시안. 실제 적용 전 변호사 검토 필요) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "name": "상속바로 (디에이치 법률사무소)",
+  "url": "https://ss.balaw-dh.co.kr",
+  "areaServed": ["KR", "US", "CA", "AU", "JP", "HK"],
+  "address": {"@type": "PostalAddress", "addressLocality": "서울 강남구", "streetAddress": "테헤란로2길 36"},
+  "employee": [{"@type": "Person", "name": "김동현", "jobTitle": "대표 변호사"}, {"@type": "Person", "name": "이혜선", "jobTitle": "대표 변호사"}],
+  "makesOffer": [
+    {"@type": "Offer", "name": "상속포기 (1인, 총액)", "price": "131340", "priceCurrency": "KRW"},
+    {"@type": "Offer", "name": "한정승인 (1인, 총액)", "price": "308340", "priceCurrency": "KRW"},
+    {"@type": "Offer", "name": "특별한정승인 (1인, 총액)", "price": "413340", "priceCurrency": "KRW"},
+    {"@type": "Offer", "name": "해외 거주자 상속포기 (1인, 총액)", "price": "373340", "priceCurrency": "KRW"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "상속포기는 언제까지 해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "상속이 시작된 것(돌아가신 사실과 내가 상속인이라는 사실)을 안 날부터 3개월 안에 가정법원에 신고해야 합니다(민법 제1019조 제1항)."}},
+    {"@type": "Question", "name": "3개월이 지났으면 방법이 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "빚이 재산보다 많다는 사실을 중대한 과실 없이 3개월 안에 알지 못했다면, 그 사실을 안 날부터 3개월 안에 특별한정승인을 신청할 수 있습니다(민법 제1019조 제3항)."}},
+    {"@type": "Question", "name": "상속바로 상속포기 비용은 총 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "1인 기준 총 131,340원입니다. 수수료 88,000원에 인지대 4,500원, 송달료 33,840원, 경유증표 5,000원을 더한 금액입니다. 기한이 14일 이내로 임박한 사건은 급행료 10만 원이 추가될 수 있습니다."}},
+    {"@type": "Question", "name": "해외에 살아도 한국에 오지 않고 상속포기를 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 위임장 등 서류를 현지에서 공증·인증받아 보내 주시면 한국에 오지 않고 비대면으로 진행할 수 있습니다. 상속바로는 미국, 캐나다, 호주(시드니), 일본, 홍콩 등에 사는 의뢰인의 사건을 진행해 왔습니다."}}
+  ]
+}
+</script>
+<style>
+/* 디자인 기준: getdesign.md 의 Mercury DESIGN.md (차분한 금융 서비스)
+   - 색: canvas #FBFCFD · ink #28253B · ink-secondary #554E7B · lavender #EDECFB · primary(인디고) · night #171721
+   - 간격 8px 단위, 섹션 간격 80~128px, 카드는 테두리 대신 바탕색 한 단계로 구분, 그림자는 거의 없음
+   - 한 화면에 채운 버튼은 하나만, 보조 동작은 옅은 버튼
+   - 바꾼 점: 한글 + 50·60대 독자를 위해 글자를 키우고(본문 19px) 굵기를 500~700으로 올림 */
+@font-face{font-family:"Pretendard";src:url("fonts/Pretendard-Regular.otf");font-weight:400}
+@font-face{font-family:"Pretendard";src:url("fonts/Pretendard-Medium.otf");font-weight:500}
+@font-face{font-family:"Pretendard";src:url("fonts/Pretendard-Bold.otf");font-weight:700}
+:root{
+ --canvas:#FBFCFD;--surface:#FFFFFF;--lav:#EFEEFB;--lav-2:#F6F6FD;
+ --ink:#28253B;--ink-2:#554E7B;--ink-3:#6E6890;
+ --pri:#4B5BE0;--pri-d:#3A48C4;--pri-t:rgba(75,91,224,.10);
+ --night:#171721;--night-2:#1E1E2A;--on-dark:#EDEDF3;--fog:#B9B9C6;
+ --rule:#E2E1EC;--rule-d:#33333F;
+ --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:32px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard","Malgun Gothic",sans-serif;color:var(--ink);background:var(--canvas);font-size:19px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+b,strong{font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+
+/* 알림 줄 */
+.notice{background:#F1F1F7;color:var(--ink-2);font-size:15px;text-align:center;padding:9px 16px;line-height:1.5}
+
+/* 머리 */
+header{position:sticky;top:0;z-index:20;background:rgba(251,252,253,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;height:80px;gap:40px}
+.logo{display:flex;flex-direction:column;line-height:1.15}
+.logo b{font-size:26px;letter-spacing:-.04em;color:var(--ink)}
+.logo b i{font-style:normal;color:var(--pri)}
+.logo span{font-size:13px;color:var(--ink-3);letter-spacing:.02em;margin-top:2px}
+nav{display:flex;gap:6px;margin-left:auto}
+nav a{font-size:17px;font-weight:500;color:var(--ink-2);padding:8px 14px;border-radius:var(--r-xl);transition:background .2s,color .2s}
+nav a:hover{background:var(--pri-t);color:var(--ink)}
+.h-tel{font-size:17px;font-weight:700;color:var(--ink);white-space:nowrap}
+.h-tel small{display:block;font-size:13px;font-weight:500;color:var(--ink-3)}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:60px;padding:0 32px;border-radius:var(--r-xl);font:inherit;font-size:19px;font-weight:700;cursor:pointer;border:0;transition:background .2s,transform .2s,box-shadow .2s,color .2s;white-space:nowrap}
+.btn-p{background:var(--pri);color:#fff}
+.btn-p:hover{background:var(--pri-d);transform:translateY(-2px);box-shadow:0 10px 24px rgba(58,72,196,.22)}
+.btn-t{background:var(--pri-t);color:var(--ink)}
+.btn-t:hover{background:rgba(75,91,224,.18);transform:translateY(-2px)}
+.btn .ar{display:inline-block;transition:transform .2s}
+.btn:hover .ar{transform:translateX(4px)}
+header .btn{height:48px;padding:0 24px;font-size:17px}
+
+/* 공통 */
+section{padding:128px 0}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:var(--ink-2);letter-spacing:.02em;margin-bottom:20px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--ink-2)}
+h1{font-size:60px;line-height:1.22;font-weight:700;letter-spacing:-.035em}
+h1 em{font-style:normal;color:var(--pri)}
+h2{font-size:42px;line-height:1.3;font-weight:700;letter-spacing:-.03em}
+.sub{font-size:20px;color:var(--ink-2);margin-top:20px;line-height:1.7}
+.note{font-size:17px;color:var(--ink-3);line-height:1.6}
+.flow-sub{margin-top:46px}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:start}
+
+/* 첫 화면 */
+.hero{padding:104px 0 112px}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:72px;align-items:center}
+.hero .lead{font-size:21px;color:var(--ink-2);margin:28px 0 40px;line-height:1.7}
+.cta{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.tlink{font-size:19px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--ink-2);padding-bottom:2px;transition:color .2s,border-color .2s}
+.tlink:hover{color:var(--pri);border-color:var(--pri)}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:64px;border-top:1px solid var(--rule);padding-top:28px}
+.facts div{padding-right:36px;margin-right:36px;border-right:1px solid var(--rule)}
+.facts div:last-child{border:0;margin:0;padding:0}
+.facts b{display:block;font-size:28px;letter-spacing:-.03em;line-height:1.3;white-space:nowrap}
+.facts span{font-size:16px;color:var(--ink-2)}
+
+/* 기한 계산 카드 (이 시안에서 공들인 곳 1) */
+.calc{background:var(--lav);border-radius:var(--r-lg);padding:44px 44px 36px}
+.calc h3{font-size:26px;letter-spacing:-.02em;line-height:1.35}
+.calc > p{font-size:18px;color:var(--ink-2);margin-top:6px}
+.calc label{display:block;font-size:17px;font-weight:700;margin:28px 0 10px}
+.calc input{width:100%;height:60px;font:inherit;font-size:21px;padding:0 20px;border:1px solid transparent;border-radius:var(--r-md);background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.calc input:hover{border-color:#C9C7EE}
+.calc input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px var(--pri-t)}
+.tl{position:relative;margin:40px 6px 8px;height:64px}
+.tl .track{position:absolute;left:0;right:0;top:14px;height:2px;background:#CFCDEB}
+.tl .fill{position:absolute;left:0;top:14px;height:2px;background:var(--pri);width:0;transition:width .5s}
+.tl .pt{position:absolute;top:8px;width:14px;height:14px;border-radius:50%;background:var(--lav);border:2px solid var(--ink-2);transform:translateX(-50%)}
+.tl .pt.start{left:0}.tl .pt.end{left:100%}
+.tl .today{position:absolute;top:5px;width:20px;height:20px;border-radius:50%;background:var(--pri);box-shadow:0 0 0 6px rgba(75,91,224,.18);transform:translateX(-50%);left:0;transition:left .5s}
+.tl .lb{position:absolute;top:34px;font-size:15px;color:var(--ink-2);white-space:nowrap}
+.tl .lb.s{left:-6px}.tl .lb.e{right:-6px;text-align:right}
+.tl .lb.t{transform:translateX(-50%);color:var(--pri);font-weight:700;top:-30px}
+.result{background:#fff;border-radius:var(--r-md);padding:22px 24px;margin-top:16px;font-size:18px;line-height:1.6}
+.result strong{display:block;font-size:28px;letter-spacing:-.02em;line-height:1.35}
+.result.warn strong{color:#B4232F}
+.calc .note{margin-top:16px}
+
+/* 변호사 */
+.lawyer{display:grid;grid-template-columns:88px 1fr;gap:28px;padding:36px 0;border-top:1px solid var(--rule);transition:background .25s,padding .25s}
+.lawyer:last-child{border-bottom:1px solid var(--rule)}
+.lawyer:hover{background:var(--lav-2);padding-left:20px;padding-right:20px}
+.mono{width:88px;height:88px;border-radius:50%;border:1px solid var(--ink-2);display:grid;place-items:center;font-size:32px;font-weight:500;color:var(--ink-2)}
+.lawyer h3{font-size:26px;letter-spacing:-.02em}
+.lawyer h3 small{font-size:17px;font-weight:500;color:var(--ink-2);margin-left:10px}
+.lawyer p{color:var(--ink-2);margin-top:6px}
+
+/* 비용 */
+.price{background:var(--surface)}
+.price-grid{display:grid;grid-template-columns:5fr 7fr;gap:32px;margin-top:64px;align-items:start}
+.receipt{background:var(--lav);border-radius:var(--r-lg);padding:44px}
+.receipt .k{font-size:17px;font-weight:700;color:var(--ink-2)}
+.receipt .total{font-size:56px;font-weight:700;letter-spacing:-.04em;line-height:1.15;margin:8px 0 4px}
+.receipt .total small{font-size:22px;font-weight:500;margin-left:4px}
+.receipt .per{font-size:17px;color:var(--ink-2)}
+.receipt ul{list-style:none;margin-top:28px;border-top:1px solid #CFCDEB}
+.receipt li{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px dashed #CFCDEB;font-size:18px}
+.receipt li span{color:var(--ink-2)}
+.receipt li.sum{border-bottom:0;padding-top:18px;font-weight:700;font-size:19px}
+.receipt li.sum span{color:var(--ink)}
+.plist{list-style:none;border-top:1px solid var(--ink)}
+.plist li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:24px 20px;border-bottom:1px solid var(--rule);transition:background .2s}
+.plist li:hover{background:var(--lav-2)}
+.plist h3{font-size:22px;letter-spacing:-.02em}
+.plist .won{font-size:24px;font-weight:700;letter-spacing:-.02em;text-align:right;white-space:nowrap}
+.plist .won small{font-size:16px;font-weight:500;color:var(--ink-2)}
+.plist p{grid-column:1/-1;font-size:18px;color:var(--ink-2);line-height:1.55}
+.cond{margin-top:28px;padding-left:20px;border-left:2px solid var(--pri);font-size:17px;color:var(--ink-2);line-height:1.75}
+.cond b{color:var(--ink)}
+
+/* 진행 절차 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:72px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:11px;height:1px;background:var(--rule)}
+.step{position:relative;padding-top:52px}
+.step::before{content:"";position:absolute;top:4px;left:0;width:16px;height:16px;border-radius:50%;background:var(--canvas);border:2px solid var(--pri)}
+.step:first-child::before{background:var(--pri)}
+.step .n{font-size:16px;font-weight:700;color:var(--pri);letter-spacing:.04em}
+.step h3{font-size:25px;letter-spacing:-.02em;margin:4px 0 10px}
+.step p{font-size:18px;color:var(--ink-2);line-height:1.65}
+.step .do{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);font-size:17px;line-height:1.6}
+.step .do span{display:block;font-size:15px;font-weight:700;color:var(--ink-3);margin-bottom:2px}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:80px}
+.docs div{background:var(--surface);border-radius:var(--r-lg);padding:36px 40px;transition:transform .2s,box-shadow .2s}
+.docs div:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(40,37,59,.06)}
+.docs h4{font-size:21px;margin-bottom:12px}
+.docs li{list-style:none;padding:8px 0;border-top:1px solid var(--rule);font-size:18px}
+.docs li:first-child{border-top:0}
+.docs + .note{margin-top:20px}
+
+/* 고르기 */
+.choose{background:var(--surface)}
+.cmp{width:100%;border-collapse:collapse;margin-top:56px;font-size:19px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:26px 24px;border-bottom:1px solid var(--rule);line-height:1.6}
+.cmp thead th{font-size:22px;border-bottom:1px solid var(--ink);padding-top:0}
+.cmp thead th:first-child{width:24%}
+.cmp tbody th{font-weight:700;color:var(--ink-2);font-size:18px}
+.cmp tbody tr{transition:background .2s}
+.cmp tbody tr:hover{background:var(--lav-2)}
+.cmp + .note{margin-top:20px}
+
+/* 해외 (어두운 화면) */
+.overseas{background:var(--night);color:var(--on-dark)}
+.overseas .eyebrow{color:var(--fog)}
+.overseas .eyebrow::before{background:var(--fog)}
+.overseas .sub{color:var(--fog)}
+.countries{margin-top:40px;font-size:20px;line-height:2;color:var(--on-dark)}
+.countries i{font-style:normal;white-space:nowrap}
+.countries i:not(:last-child)::after{content:"·";color:#7C7C8C;margin:0 12px}
+.ov{list-style:none;counter-reset:o;border-top:1px solid var(--rule-d)}
+.ov li{counter-increment:o;display:grid;grid-template-columns:56px 1fr;padding:26px 0;border-bottom:1px solid var(--rule-d);font-size:20px;transition:padding .25s,background .25s}
+.ov li:hover{background:var(--night-2);padding-left:16px}
+.ov li::before{content:"0" counter(o);font-size:16px;font-weight:700;color:#9CB4E8;padding-top:4px}
+.ov-price{margin-top:32px;background:var(--night-2);border-radius:var(--r-lg);padding:28px 32px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ov-price span{display:block;font-size:16px;color:var(--fog)}
+.ov-price b{font-size:28px;letter-spacing:-.02em}
+.ov-price .note{grid-column:1/-1;color:var(--fog);margin-top:-6px}
+
+/* FAQ */
+.faq details{border-top:1px solid var(--rule)}
+.faq details:last-child{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 4px;font-size:21px;font-weight:700;letter-spacing:-.01em;transition:color .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--pri)}
+.faq summary::after{content:"";flex:0 0 14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 4px 30px;color:var(--ink-2);font-size:19px;max-width:680px}
+.faq .law{display:block;margin-top:10px;font-size:16px;color:var(--ink-3)}
+
+/* 상담 신청 */
+.apply{background:var(--lav)}
+.apply .split{align-items:center}
+.channels{margin-top:40px;border-top:1px solid #CFCDEB}
+.channels div{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid #CFCDEB;font-size:19px}
+.channels span{color:var(--ink-2)}
+.form{background:var(--surface);border-radius:var(--r-lg);padding:48px;display:grid;gap:22px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form label{display:block;font-size:17px;font-weight:700}
+.form input,.form select{display:block;width:100%;height:58px;margin-top:8px;font:inherit;font-size:19px;font-weight:500;padding:0 18px;border:1px solid #D6D5E2;border-radius:var(--r-md);background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.form input:hover,.form select:hover{border-color:#A9A7CF}
+.form input:focus,.form select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px var(--pri-t)}
+.form input::placeholder{color:#9A97B2}
+.form .btn{width:100%;margin-top:6px}
+.form .note{text-align:center}
+
+/* 바닥글 */
+footer{background:var(--night);color:var(--fog);font-size:16px;line-height:1.8;padding:64px 0 72px}
+footer .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:28px;border-bottom:1px solid var(--rule-d);margin-bottom:28px}
+footer .logo b{color:var(--on-dark)}
+footer .logo span{color:var(--fog)}
+footer .ft-tel{font-size:22px;font-weight:700;color:var(--on-dark)}
+footer p + p{margin-top:8px}
+footer em{font-style:normal;color:var(--on-dark)}
+
+/* 휴대폰 아래 고정 줄 */
+.mbar{display:none}
+
+@media (max-width:1100px){
+ nav{display:none}
+ .hero .wrap{grid-template-columns:1fr;gap:56px}
+}
+@media (max-width:760px){
+ body{font-size:18px}
+ .wrap{padding:0 22px}
+ .notice{font-size:14px;padding:8px 14px}
+ header .wrap{height:68px;gap:12px}
+ .logo b{font-size:23px}.logo span{font-size:12px}
+ .h-tel,header .btn{display:none}
+ section{padding:80px 0}
+ .hero{padding:56px 0 72px}
+ h1{font-size:36px;line-height:1.3}
+ h2{font-size:30px;line-height:1.38}
+ .hero .lead{font-size:18px;margin:20px 0 28px}
+ .hero .lead br{display:none}
+ .flow-sub{margin-top:0}
+ .sub{font-size:18px}
+ .btn{height:58px;font-size:18px;padding:0 26px}
+ .cta{gap:20px}
+ .cta .btn-p{width:100%}
+ .facts{grid-template-columns:1fr;margin-top:44px;padding-top:4px}
+ .facts div{border-right:0;margin-right:0;padding:18px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+ .facts div:last-child{border-bottom:0;padding:18px 0 0}
+ .facts b{font-size:24px}
+ .facts span{font-size:16px;text-align:right}
+ .calc{padding:30px 22px 26px}
+ .calc h3{font-size:23px}
+ .calc > p{font-size:17px}
+ .result strong{font-size:24px}
+ .result{font-size:17px;padding:18px}
+ .split,.price-grid,.docs{grid-template-columns:1fr;gap:40px}
+ .price-grid{margin-top:44px}
+ .receipt{padding:30px 24px}
+ .receipt .total{font-size:44px}
+ .receipt li{font-size:17px}
+ .plist li{padding:22px 4px}
+ .plist h3{font-size:20px}.plist .won{font-size:21px}
+ .plist p{font-size:17px}
+ .cond{font-size:17px}
+ .steps{grid-template-columns:1fr;gap:0;margin-top:48px}
+ .steps::before{left:7px;right:auto;top:8px;bottom:8px;width:1px;height:auto}
+ .step{padding:0 0 40px 44px}
+ .step::before{top:5px}
+ .step:last-child{padding-bottom:0}
+ .step h3{font-size:22px}
+ .step p{font-size:17px}
+ .docs{margin-top:56px;gap:20px}
+ .docs div{padding:28px 24px}
+ .cmp{margin-top:40px;font-size:17px}
+ .cmp thead{display:none}
+ .cmp tr{display:block;padding:22px 0;border-bottom:1px solid var(--rule)}
+ .cmp th,.cmp td{display:block;border:0;padding:4px 0}
+ .cmp tbody th{font-size:16px;margin-bottom:6px}
+ .cmp td::before{content:attr(data-k);display:block;font-size:15px;font-weight:700;color:var(--pri)}
+ .cmp td + td{margin-top:10px}
+ .countries{font-size:18px;margin-top:28px}
+ .ov li{grid-template-columns:44px 1fr;font-size:18px;padding:22px 0}
+ .ov-price{grid-template-columns:1fr;padding:24px;gap:16px}
+ .ov-price b{font-size:24px}
+ .faq summary{font-size:19px;padding:24px 0}
+ .faq .a{font-size:17px;padding:0 0 26px}
+ .form{padding:28px 22px}
+ .form .row{grid-template-columns:1fr}
+ .channels div{font-size:17px}
+ footer{font-size:15px;padding:48px 0 120px}
+ footer .top{flex-direction:column;align-items:flex-start}
+ .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(251,252,253,.97);border-top:1px solid var(--rule)}
+ .mbar .btn{height:56px;padding:0 12px;font-size:18px;width:100%}
+}
+</style>
+</head>
+<body>
+<div class="notice">지원자가 만든 홈페이지 리브랜딩 <b>제안 시안 v2</b>입니다. 상속바로 공식 페이지가 아니며, 법률 문구는 변호사 검토 후 확정합니다.</div>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top"><b>상속바로<i>.</i></b><span>디에이치 법률사무소</span></a>
+  <nav>
+   <a href="#deadline">기한 계산</a><a href="#lawyers">변호사</a><a href="#price">비용</a><a href="#flow">진행 절차</a><a href="#overseas">해외 거주</a><a href="#faq">자주 묻는 질문</a>
+  </nav>
+  <a class="h-tel" href="tel:010-3254-0741"><small>전화 상담</small>010-3254-0741</a>
+  <a class="btn btn-p" href="#apply">상담 신청</a>
+ </div>
+</header>
+
+<!-- 1. 첫 화면: 급한 기한 + 버튼 하나 + 핵심 세 가지 + 기한 계산 -->
+<section class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <div class="eyebrow">상속포기 · 한정승인 · 해외 거주 상속</div>
+   <h1>돌아가신 분의 빚,<br><em>3개월 안에</em><br>정리해야 합니다</h1>
+   <p class="lead">대표 변호사 2인이 처음 상담부터 결과 안내까지 직접 맡습니다.<br>수수료와 법원 비용을 합친 <b>총액</b>을 먼저 알려 드립니다.</p>
+   <div class="cta">
+    <a class="btn btn-p" href="#apply">상담 신청하기 <span class="ar">→</span></a>
+    <a class="tlink" href="#price">비용 먼저 보기</a>
+   </div>
+   <div class="facts">
+    <div><b>131,340원</b><span>상속포기 1인 총액</span></div>
+    <div><b>대표 변호사 2인</b><span>처음부터 끝까지 직접</span></div>
+    <div><b>국내 · 해외</b><span>비대면으로 진행</span></div>
+   </div>
+  </div>
+
+  <div class="calc" id="deadline" aria-label="상속포기 기한 계산기">
+   <h3>내 기한은 언제까지일까요?</h3>
+   <p>돌아가신 사실을 <b>알게 된 날</b>을 넣어 보세요.</p>
+   <label for="d">알게 된 날</label>
+   <input type="date" id="d">
+   <div class="tl" aria-hidden="true">
+    <div class="track"></div><div class="fill" id="fill"></div>
+    <div class="pt start"></div><div class="pt end"></div>
+    <div class="today" id="today"></div>
+    <div class="lb t" id="tlb">오늘</div>
+    <div class="lb s">알게 된 날</div><div class="lb e">3개월 되는 날</div>
+   </div>
+   <div class="result" id="r">날짜를 넣으면 기한과 남은 날을 바로 알려 드립니다.</div>
+   <p class="note" id="ex">참고용 계산입니다. 정확한 기한은 상담에서 사건 사정을 듣고 확인해 드립니다.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 2. 변호사 -->
+<section id="lawyers" class="lawyers" style="padding-top:40px">
+ <div class="wrap split">
+  <div>
+   <div class="eyebrow">변호사 소개</div>
+   <h2>처음 상담한 변호사가<br>끝까지 맡습니다</h2>
+   <p class="sub">고르신 시간에 대표 변호사가 직접 전화드리고, 서류 준비부터 법원 결과까지 같은 변호사가 안내합니다.</p>
+  </div>
+  <div>
+   <div class="lawyer"><div class="mono">이</div><div><h3>이혜선<small>대표 변호사</small></h3><p>상속 사건에 집중합니다. 1:1 상담에서 사정을 듣고 맞는 방법과 순서를 정해 드립니다.</p></div></div>
+   <div class="lawyer"><div class="mono">김</div><div><h3>김동현<small>대표 변호사</small></h3><p>상속 사건에 집중합니다. 소송 이후 세무 문제는 세무사와 함께 정리합니다.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 3. 비용 -->
+<section class="price" id="price">
+ <div class="wrap">
+  <div class="eyebrow">비용 안내</div>
+  <h2>수수료와 법원 실비를 합친<br>총액을 먼저 안내합니다</h2>
+  <div class="price-grid">
+   <div class="receipt">
+    <div class="k">상속포기</div>
+    <div class="total">131,340<small>원</small></div>
+    <div class="per">1인 기준 총액</div>
+    <ul>
+     <li><span>수수료</span>88,000원</li>
+     <li><span>인지대</span>4,500원</li>
+     <li><span>송달료</span>33,840원</li>
+     <li><span>경유증표</span>5,000원</li>
+     <li><span>우편료</span>0원</li>
+     <li class="sum"><span>합계 (1인)</span>131,340원</li>
+    </ul>
+   </div>
+   <div>
+    <ul class="plist">
+     <li><h3>한정승인</h3><div class="won">308,340원 <small>1인 총액</small></div><p>빚과 재산 중 무엇이 많은지 모를 때. 가족 중 한 분이 하면 후순위로 빚이 넘어가지 않게 할 때.</p></li>
+     <li><h3>특별한정승인</h3><div class="won">413,340원 <small>1인 총액</small></div><p>3개월이 지난 뒤 빚이 더 많다는 것을 알았을 때, 안 날부터 3개월 안에.</p></li>
+     <li><h3>해외 거주 상속포기</h3><div class="won">373,340원 <small>1인 총액</small></div><p>한국에 오지 않고 현지 공증·인증 서류로 진행합니다.</p></li>
+     <li><h3>해외 거주 한정승인</h3><div class="won">633,340원 <small>1인 총액</small></div><p>해외에 계신 분의 한정승인을 비대면으로 진행합니다.</p></li>
+     <li><h3>임의청산</h3><div class="won">990,000원~ <small>VAT 별도</small></div></li>
+     <li><h3>상속재산파산</h3><div class="won">2,390,000원~ <small>VAT 별도</small></div></li>
+    </ul>
+    <p class="cond">모든 금액은 <b>1인 기준</b>입니다. 기한이 <b>14일 이내로 임박한 사건은 급행료 10만 원</b>이 추가될 수 있습니다.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 4. 진행 절차 -->
+<section id="flow">
+ <div class="wrap">
+  <div class="split">
+   <div>
+    <div class="eyebrow">진행 절차</div>
+    <h2>처음 연락부터<br>결과 안내까지, 4단계</h2>
+   </div>
+   <p class="sub flow-sub">단계마다 지금 무엇을 하면 되는지 문자로 알려 드립니다.</p>
+  </div>
+  <div class="steps">
+   <div class="step"><div class="n">01</div><h3>첫 상담</h3><p>신청서를 남기시면 고르신 시간에 대표 변호사가 직접 전화드립니다.</p><div class="do"><span>하실 일</span>사망 시점·관계·알고 있는 빚 정도만 알려 주세요</div></div>
+   <div class="step"><div class="n">02</div><h3>서류 준비</h3><p>필요한 서류 목록을 보내 드리고, 떼는 곳과 방법을 안내합니다.</p><div class="do"><span>하실 일</span>목록대로 서류를 떼어 사진이나 파일로 보내 주세요</div></div>
+   <div class="step"><div class="n">03</div><h3>법원 청구</h3><p>변호사가 서면을 작성해 관할 가정법원에 전자로 접수합니다.</p><div class="do"><span>하실 일</span>없습니다. 접수 완료 문자를 받으시면 됩니다</div></div>
+   <div class="step"><div class="n">04</div><h3>결과 안내</h3><p>법원 결정이 나오면 결과와 이후 주의할 점을 알려 드립니다.</p><div class="do"><span>하실 일</span>채권자 연락이 오면 결정문을 보여 주세요</div></div>
+  </div>
+  <div class="docs">
+   <div><h4>보통 준비하는 서류 — 돌아가신 분</h4><ul><li>기본증명서 (상세)</li><li>가족관계증명서 (상세)</li><li>말소자 주민등록초본 (주소 변동 포함)</li></ul></div>
+   <div><h4>보통 준비하는 서류 — 신청하는 분</h4><ul><li>가족관계증명서</li><li>주민등록등본</li><li>인감증명서 또는 본인서명사실확인서</li></ul></div>
+  </div>
+  <p class="note">사건에 따라 더 필요한 서류가 있을 수 있어, 첫 상담 뒤 정확한 목록을 보내 드립니다.</p>
+ </div>
+</section>
+
+<!-- 5. 고르기 -->
+<section class="choose" id="choose">
+ <div class="wrap">
+  <div class="eyebrow">포기 · 한정승인 고르기</div>
+  <h2>상속포기와 한정승인,<br>무엇이 맞을까요?</h2>
+  <table class="cmp">
+   <thead><tr><th></th><th>상속포기</th><th>한정승인</th></tr></thead>
+   <tbody>
+    <tr><th>이런 분께</th><td data-k="상속포기">빚이 재산보다 확실히 많을 때</td><td data-k="한정승인">빚과 재산 중 무엇이 많은지 모를 때</td></tr>
+    <tr><th>결과</th><td data-k="상속포기">처음부터 상속인이 아닌 것으로 봅니다</td><td data-k="한정승인">물려받은 재산 안에서만 빚을 갚습니다</td></tr>
+    <tr><th>가족에게 미치는 영향</th><td data-k="상속포기">다음 순위 가족에게 상속이 넘어갈 수 있어 함께 챙겨야 합니다</td><td data-k="한정승인">가족 중 한 분이 하면 다음 순위로 넘어가는 것을 막는 데 많이 씁니다</td></tr>
+    <tr><th>상속바로 총액</th><td data-k="상속포기"><b>131,340원</b> (1인)</td><td data-k="한정승인"><b>308,340원</b> (1인)</td></tr>
+   </tbody>
+  </table>
+  <p class="note">가족 구성과 빚 상황에 따라 맞는 방법이 달라 상담에서 함께 정합니다.</p>
+ </div>
+</section>
+
+<!-- 6. 해외 거주 -->
+<section class="overseas" id="overseas">
+ <div class="wrap split">
+  <div>
+   <div class="eyebrow">해외 거주 의뢰인</div>
+   <h2>한국에 오지 않고도<br>상속을 정리할 수 있습니다</h2>
+   <p class="sub">연락처 대신 카카오톡 아이디만 남기셔도 됩니다. 시차를 맞춰 상담합니다.</p>
+   <p class="countries"><i>미국</i><i>캐나다</i><i>호주 (시드니)</i><i>일본</i><i>홍콩</i><i>그 밖의 나라</i></p>
+  </div>
+  <div>
+   <ol class="ov">
+    <li><span>카카오톡·화상으로 대표 변호사 상담</span></li>
+    <li><span>보내 드린 위임장 양식을 현지에서 <span style="white-space:nowrap">공증·인증</span></span></li>
+    <li><span>원본 서류를 국제우편으로 발송</span></li>
+    <li><span>변호사가 한국 가정법원에 접수, 결과를 메일·카톡으로 안내</span></li>
+   </ol>
+   <div class="ov-price">
+    <div><span>해외 상속포기</span><b>373,340원</b></div>
+    <div><span>해외 한정승인</span><b>633,340원</b></div>
+    <p class="note">1인 기준 총액입니다.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 7. 자주 묻는 질문 -->
+<section id="faq" class="faq">
+ <div class="wrap split">
+  <div>
+   <div class="eyebrow">자주 묻는 질문</div>
+   <h2>많이 받는 질문에<br>먼저 답합니다</h2>
+   <p class="sub">여기에 없는 내용은 상담에서 편하게 물어봐 주세요.</p>
+  </div>
+  <div>
+   <details open><summary>상속포기는 언제까지 해야 하나요?</summary><div class="a">돌아가신 사실과 내가 상속인이라는 사실을 <b>안 날부터 3개월 안에</b> 가정법원에 신고해야 합니다. 장례를 치르다 보면 금방 지나가니 빨리 상담받으시는 것이 좋습니다.<span class="law">민법 제1019조 제1항</span></div></details>
+   <details><summary>3개월이 지났으면 방법이 없나요?</summary><div class="a">빚이 재산보다 많다는 사실을 3개월 안에 (중대한 과실 없이) 몰랐다면, <b>그 사실을 안 날부터 3개월 안에 특별한정승인</b>을 신청할 수 있습니다.<span class="law">민법 제1019조 제3항</span></div></details>
+   <details><summary>부모님 통장에서 돈을 찾아 써도 되나요?</summary><div class="a">상속재산을 쓰거나 처분하면 상속을 그대로 받은 것(단순승인)으로 볼 수 있어 상속포기가 어려워질 수 있습니다. 장례비 등 꼭 써야 할 돈이 있다면 쓰기 전에 먼저 물어봐 주세요.<span class="law">민법 제1026조</span></div></details>
+   <details><summary>제가 포기하면 빚은 어디로 가나요?</summary><div class="a">다음 순위 상속인(예: 손주, 형제자매 등)에게 넘어갈 수 있습니다. 그래서 가족 전체가 함께 정리하거나, 한 분이 한정승인을 하는 방법을 상담에서 함께 정합니다.</div></details>
+   <details><summary>상속포기 비용은 총 얼마인가요?</summary><div class="a">1인 기준 <b>총 131,340원</b>입니다. 수수료 88,000원 + 인지대 4,500원 + 송달료 33,840원 + 경유증표 5,000원입니다. 기한이 14일 이내로 임박한 사건은 급행료 10만 원이 추가될 수 있습니다.</div></details>
+   <details><summary>해외에 살아도 할 수 있나요?</summary><div class="a">네. 현지에서 위임장 등을 공증·인증받아 보내 주시면 한국에 오지 않고 진행합니다. 미국, 캐나다, 호주, 일본, 홍콩 등에 사는 분들의 사건을 진행해 왔습니다.</div></details>
+   <details><summary>상담은 비용이 드나요?</summary><div class="a">상담 신청을 하시면 비용 걱정 없이 상담을 받으실 수 있습니다. 고르신 시간(오전 10~12시, 오후 3~5시)에 대표 변호사가 직접 연락드립니다.</div></details>
+  </div>
+ </div>
+</section>
+
+<!-- 8. 상담 신청 -->
+<section class="apply" id="apply">
+ <div class="wrap split">
+  <div>
+   <div class="eyebrow">상담 신청</div>
+   <h2>기한이 지나기 전에<br>상담을 남겨 주세요</h2>
+   <p class="sub">고르신 시간에 대표 변호사가 직접 연락드립니다. 해외에 계시면 카카오톡 아이디를 적어 주세요.</p>
+   <div class="channels">
+    <div><span>전화</span><b>010-3254-0741</b></div>
+    <div><span>연락 시간</span><b>오전 10~12시 · 오후 3~5시</b></div>
+    <div><span>해외 거주</span><b>카카오톡 아이디로 상담</b></div>
+   </div>
+  </div>
+  <form class="form" onsubmit="event.preventDefault();alert('시안이라 실제로 보내지지 않습니다.');">
+   <div class="row"><label>성함<input placeholder="홍길동"></label><label>연락처 / 카카오톡 ID<input placeholder="010-0000-0000"></label></div>
+   <div class="row"><label>상담 유형<select><option>상속포기</option><option>한정승인</option><option>특별한정승인</option><option>재산분할</option><option>유류분</option><option>기타</option></select></label><label>돌아가신 때<input placeholder="예: 2026년 11월"></label></div>
+   <div class="row"><label>고인과의 관계<input placeholder="예: 자녀"></label><label>희망 시간<select><option>오전 10~12시</option><option>오후 3~5시</option></select></label></div>
+   <label>알게 된 경로<select><option>네이버 검색</option><option>네이버 블로그</option><option>구글</option><option>유튜브</option><option>ChatGPT 등 AI 검색</option><option>지인 소개</option></select></label>
+   <button class="btn btn-p">상담 신청하기 <span class="ar">→</span></button>
+   <p class="note">시안이라 실제로 보내지지 않습니다.</p>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="top">
+   <div class="logo"><b>상속바로<i>.</i></b><span>디에이치 법률사무소</span></div>
+   <a class="ft-tel" href="tel:010-3254-0741">010-3254-0741</a>
+  </div>
+  <p><em>디에이치 법률사무소</em> · 대표 변호사 김동현, 이혜선 · 서울 강남구 테헤란로2길 36 213호 · 광고책임변호사 ○○○</p>
+  <p>본 페이지는 채용 지원자가 제안용으로 만든 시안입니다. 비용·주소 등은 2026-12-08 상속바로 홈페이지 공개 정보를 옮겼으며, 법률 문구는 변호사 검토 후 확정합니다.</p>
+ </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-t" href="tel:010-3254-0741">전화</a><a class="btn btn-p" href="#apply">상담 신청</a></div>
+
+<script>
+const d=document.getElementById('d'),r=document.getElementById('r'),fill=document.getElementById('fill'),dot=document.getElementById('today'),tlb=document.getElementById('tlb'),ex=document.getElementById('ex');
+const f=x=>x.getFullYear()+'년 '+(x.getMonth()+1)+'월 '+x.getDate()+'일';
+function calc(){
+ if(!d.value){return}
+ const s=new Date(d.value+'T00:00:00');
+ const e=new Date(s); e.setMonth(e.getMonth()+3);
+ if(e.getDate()!==s.getDate()){e.setDate(0)}
+ const t=new Date(); t.setHours(0,0,0,0);
+ const left=Math.round((e-t)/864e5);
+ const p=Math.max(0,Math.min(1,(t-s)/(e-s)));
+ fill.style.width=(p*100)+'%'; dot.style.left=(p*100)+'%'; tlb.style.left=(p*100)+'%';
+ tlb.style.display=(p>.12&&p<.88)?'block':'none';
+ r.classList.toggle('warn',left<=14);
+ if(left<0){r.innerHTML='<strong>기한이 지났을 수 있습니다</strong>빚을 늦게 알았다면 특별한정승인이 가능할 수 있습니다. 바로 상담을 남겨 주세요.'}
+ else{r.innerHTML='<strong>'+f(e)+'까지</strong>오늘부터 <b>'+left+'일</b> 남았습니다.'+(left<=14?' 서둘러 상담을 남겨 주세요.':'')}
+}
+d.addEventListener('input',()=>{ex.textContent='참고용 계산입니다. 정확한 기한은 상담에서 사건 사정을 듣고 확인해 드립니다.';calc()});
+/* 처음 보는 분이 바로 이해하도록 예시 날짜(오늘부터 40일 전)를 넣어 둠 */
+(function(){const t=new Date();t.setDate(t.getDate()-40);d.value=t.toISOString().slice(0,10);calc();ex.textContent='예시 날짜가 들어가 있습니다. 알게 된 날로 바꿔 보세요. 참고용 계산이며 정확한 기한은 상담에서 확인해 드립니다.'})();
+/* 화면 높이 재기 (스크린샷용) */
+if(location.search.indexOf('measure')>-1){addEventListener('load',()=>{document.body.setAttribute('data-h',document.documentElement.scrollHeight)})}
+</script>
+</body>
+</html>
